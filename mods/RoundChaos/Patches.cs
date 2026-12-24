@@ -103,6 +103,12 @@ internal static class Patches
         if (!Plugin.Enabled.Value || !SemiFunc.IsMasterClientOrSingleplayer()) return true;
         if (__instance == null) return true;
 
+        // Protect Most Wanted Soul Orb during its spawn shatter-shield
+        if (MostWantedManager.IsProtected(__instance))
+        {
+            return false;
+        }
+
         // Only apply to valuables
         if (__instance.GetComponent<ValuableObject>() == null) return true;
 
@@ -292,6 +298,7 @@ internal static class Patches
         if (enemy != null)
         {
             EventManager.OnEnemyKilled(enemy);
+            MostWantedManager.OnEnemyKilled(enemy);
         }
     }
 

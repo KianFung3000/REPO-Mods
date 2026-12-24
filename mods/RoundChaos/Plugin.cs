@@ -57,7 +57,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "local.roundchaos";
     public const string PluginName = "RoundChaos";
-    public const string PluginVersion = "1.2.5";
+    public const string PluginVersion = "1.3.0";
 
     internal static ManualLogSource Log = null!;
     internal static Plugin Instance = null!;
@@ -102,6 +102,11 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> EnableExpressEscape = null!;
     internal static ConfigEntry<bool> EnableShockwaveBreak = null!;
     internal static ConfigEntry<bool> EnableZeroGEscape = null!;
+
+    // 2d. Most Wanted Bounty
+    internal static ConfigEntry<bool> EnableMostWanted = null!;
+    internal static ConfigEntry<float> MostWantedOrbMultiplier = null!;
+    internal static ConfigEntry<float> MostWantedOrbProtectSec = null!;
 
     // 3. Tuning
     internal static ConfigEntry<float> GoldRushMultiplier = null!;
@@ -155,11 +160,12 @@ public class Plugin : BaseUnityPlugin
         _harmony = new Harmony(PluginGuid);
         _harmony.PatchAll(typeof(Patches));
 
-        Log.LogInfo($"{PluginName} v{PluginVersion} loaded (100% host-only, 12 Chaos + 8 World + 5 Escape Panic).");
+        Log.LogInfo($"{PluginName} v{PluginVersion} loaded (100% host-only, 12 Chaos + 8 World + 5 Escape Panic + Most Wanted Bounty).");
     }
 
     private void OnDestroy()
     {
+        MostWantedManager.Reset();
         _harmony?.UnpatchSelf();
     }
 
@@ -167,7 +173,9 @@ public class Plugin : BaseUnityPlugin
     {
         if (!Enabled.Value) return;
 
-        EventManager.Tick(Time.deltaTime);
+        float dt = Time.deltaTime;
+        EventManager.Tick(dt);
+        MostWantedManager.Tick(dt);
 
         if (ToggleHudKey.Value != KeyCode.None && UnityInput.Current.GetKeyDown(ToggleHudKey.Value))
         {
@@ -222,6 +230,10 @@ public class Plugin : BaseUnityPlugin
         EnableExpressEscape = Config.Bind("2c. Extraction Panic (Slot 3)", "Express Escape", true, "Get all living players back to the truck within 45s for a +$3K bonus!");
         EnableShockwaveBreak = Config.Bind("2c. Extraction Panic (Slot 3)", "Shockwave Break", true, "Final extraction blast stuns & knocks back active monsters across the map for a head start.");
         EnableZeroGEscape = Config.Bind("2c. Extraction Panic (Slot 3)", "Zero-G Escape", true, "Flips gravity to 35% Moon Gravity for the float-sprint back to the truck (skipped if Moon Gravity is already active).");
+
+        EnableMostWanted = Config.Bind("2d. Most Wanted Bounty", "Enable Most Wanted Bounty", true, "Each level, the Taxman puts a Most Wanted bounty on 1 monster type present in the map. Killing it boosts its Soul Orb value and protects it from shattering.");
+        MostWantedOrbMultiplier = Config.Bind("2d. Most Wanted Bounty", "Soul Orb Value Multiplier", 2.0f, new ConfigDescription("Dollar value multiplier for the Most Wanted monster's Soul Orb (default 2.0x).", new AcceptableValueRange<float>(1.25f, 5.0f)));
+        MostWantedOrbProtectSec = Config.Bind("2d. Most Wanted Bounty", "Soul Orb Shatter Shield (Seconds)", 5.0f, new ConfigDescription("Seconds of shatter-protection granted to the Most Wanted Soul Orb on spawn (default 5s).", new AcceptableValueRange<float>(1.0f, 15.0f)));
 
         GoldRushMultiplier = Config.Bind("3. Tuning", "Gold Rush Value Multiplier", 1.5f, new ConfigDescription("Value multiplier during Gold Rush.", new AcceptableValueRange<float>(1.1f, 5.0f)));
         HighStakesValueMultiplier = Config.Bind("3. Tuning", "High Stakes Value Multiplier", 2.0f, new ConfigDescription("Value multiplier during High Stakes.", new AcceptableValueRange<float>(1.1f, 5.0f)));

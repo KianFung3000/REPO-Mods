@@ -11,11 +11,11 @@ A collection of **100% host-only, vanilla-friend compatible** mods for **R.E.P.O
 | Mod | Category | Version | Summary |
 | :--- | :--- | :---: | :--- |
 | **[WeaponGrind](mods/WeaponGrind)** | Combat & Progression | `v2.1.1` | Weapon XP & leveling, 20 roguelike evolutions (incl. Cursed), Lv.10 Ascended dual evolutions, Co-op Synergy, Killstreak Momentum & `F7` HUD |
-| **[RoundChaos](mods/RoundChaos)** | Chaos & Events | `v1.2.5` | Triple-slot Chaos Events (12), World Modifiers (8, incl. self-repairing Poltergeist doors & Heavy Gravity cart stabilization), Final Extraction Panic (5) & Taxman Truck TV announcer |
-| **[PrankLoot](mods/PrankLoot)** | Co-op Comedy | `v1.0.0` | Secretly arms 1–2 break-protected prank valuables every level (Ambush Bonk, Lead Brick, Runaway Hopper, Beyblade Spin, Delayed Ambush, Armed Valuable 10 HP gunshot) |
-| **[SquadBoard](mods/SquadBoard)** | Squad Stats & Recap | `v2.1.1` | Squad scoreboard, KDA/revive/dead-time tracker, skill & co-op shame badges, rivalry streaks & auto-generated Wrapped HTML Yearly Recap |
+| **[RoundChaos](mods/RoundChaos)** | Chaos & Events | `v1.3.0` | Triple-slot Chaos Events (12), World Modifiers (8, incl. self-repairing Poltergeist doors & Heavy Gravity cart stabilization), Final Extraction Panic (5), **Most Wanted Bounty** (`2×` Soul Orb + `5s` shield) & Taxman Truck TV announcer |
+| **[PrankLoot](mods/PrankLoot)** | Co-op Comedy | `v1.2.0` | Secretly arms 1–2 prank valuables every level (9 pranks: Ambush Bonk, Lead Brick, Runaway Hopper, Beyblade Spin, Delayed Ambush, 10 HP Armed Valuable, **Loot Vortex**, 60s **Mimic Monster** & 5s pit-teleporting **Runaway Cart**!) |
+| **[SquadBoard](mods/SquadBoard)** | Squad Stats & Recap | `v2.2.0` | Squad scoreboard, KDA/revive/dead-time tracker, skill & co-op shame badges, rivalry streaks, **Extraction Overcharge** (`150%+` → `+20%` surplus & `+15 HP` heal) & auto-generated Wrapped HTML Yearly Recap |
 | **[ShrinkCart](mods/ShrinkCart)** | Cart QoL | `v1.2.0` | Null-safe cart item shrinker (`0.35×` default, `2.5s` bump-safe grace, silent collision protection) + host-only `CartSprintSync` |
-| **[SoloSecondWind](mods/SoloSecondWind)** | Solo QoL | `v2.0.1` | Standalone solo auto-revive countdown with invincibility; automatically disables when friends join |
+| **[SoloSecondWind](mods/SoloSecondWind)** | Survival Clutch | `v2.1.0` | Standalone solo auto-revive countdown (`10s`, full HP, `5s` shield) **+ Co-op Last Man Standing** clutch boost when 1 survivor remains in multiplayer |
 
 ---
 
@@ -26,10 +26,10 @@ REPO-Mods/
 ├── mods/
 │   ├── WeaponGrind/       # Weapon XP, evolutions & synergy
 │   ├── RoundChaos/        # 3-slot chaos events, world modifiers & escape panic
-│   ├── PrankLoot/         # 6 break-protected prank valuable types
+│   ├── PrankLoot/         # 9 prank types (incl. Loot Vortex, 60s Mimic Monster & Runaway Cart)
 │   ├── SquadBoard/        # Squad leaderboard, badges & HTML recap
 │   ├── ShrinkCart/        # Null-safe cart shrinker & CartSprintSync
-│   └── SoloSecondWind/    # Standalone solo auto-revive
+│   └── SoloSecondWind/    # Solo auto-revive + Co-op Last Man Standing clutch
 ├── build-all.ps1          # Run all unit tests & build/package all 6 mods
 └── .github/workflows/ci.yml
 ```

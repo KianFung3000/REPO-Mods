@@ -2,6 +2,17 @@
 
 All notable changes to **PrankLoot** are documented in this file.
 
+## [1.2.0] - 2026-12-24
+
+### Added
+- **Runaway Cart (`5s` + Pit-Avoidance & Cross-Room Pit Teleport — 9th Prank Type):** Once per level (`65%` default chance, configurable), a cart being pulled with cargo inside suddenly bolts forward at turbo speed for **`5s`** (configurable `2–12s`), break-protecting both the cart and all cargo inside. Actively raycasts ahead to dodge pits and walls; if it *still* drops into a pit, intercepts `DeathPitEffectCreate` / pit fall before destruction and natively teleports the cart + all cargo right in front of an alive teammate in a **different room** (or safely back to the last floor position if solo / everyone is in the same room).
+
+## [1.1.0] - 2026-12-24
+
+### Added
+- **Mimic Monster (`60s` Hunt — 7th Prank Type):** True fake-valuable Mimic! Prefers cheaper valuables (`≤ $3,500`, configurable) so giant trophies aren't lost; on first lift, consumes the fake valuable with a poof and spawns a real networked nightmare monster (**Robe**, **Headman**, **Reaper**, **Huntsman**, or **Laser Clown**) right in its place! Actively tracks the victim for **`60s` (1 minute)** (configurable `15–180s`) before cleanly despawning permanently (100% host-only, fully visible and lethal to vanilla teammates).
+- **Loot Vortex (`0 HP` — 8th Prank Type):** Mini Black Hole! On first lift, hovers & spins for `4s` pulling all nearby loose valuables within `6m` (all break-protected via `ImpactDisable` & `OverrideImpactAudioDisable`) into a hilarious floating clump before safely letting go.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

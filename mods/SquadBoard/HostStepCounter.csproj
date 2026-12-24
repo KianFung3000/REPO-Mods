@@ -4,7 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <AssemblyName>SquadBoard</AssemblyName>
     <RootNamespace>SquadBoard</RootNamespace>
-    <Version>2.1.1</Version>
+    <Version>2.2.0</Version>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

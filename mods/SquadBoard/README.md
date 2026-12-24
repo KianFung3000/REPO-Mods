@@ -22,6 +22,7 @@ Tracks every player's **Steps walked**, **KDA (Kills / Deaths / Assists)**, **Ru
 - **Auto-Generated Wrapped Yearly Recap (`Documents\REPO_SquadBoard\Recap_<YYYY>.html`):**
   - Logs cumulative yearly stats (steps, best single-level steps, KDA, dead time, times revived, teammates revived, best MVP streak, and all skill + shame badges) to `BepInEx/config/SquadBoard_History/yearly_<YYYY>.json` (auto-reads legacy `StepBoard_History` data so no stats are lost!).
   - Automatically generates a dark-mode **Wrapped HTML Recap page** after every completed level and mirrors it straight into **`Documents\REPO_SquadBoard\Recap_<YYYY>.html`** so you can double-click and view it in your browser anytime!
+- **Extraction Overcharge (Greed Jackpot):** Completing an Extraction Point at **`150%+` of quota** triggers an Overcharge surge: **`+20%` extra surplus payout** (synced natively to vanilla teammates) + **`+15 HP` heal** for every alive teammate within `15m`, announced quietly via host `BigMessageUI` + Taxman Truck TV (zero robot TTS).
 - **Local Host HUD Overlay (`F6` to toggle):** Live top-right `SQUAD BOARD` / `小队战绩榜` card with Chinese OS font (`Microsoft YaHei`), active streak header, coral shame badge lines, automatic pause-menu hiding, and configurable X/Y offset & scale.
 - **Auto-Report in Shop & Live Report Hotkey (`J`):** Posts the ranked scoreboard, rivalry callout, and Run Badge Recap automatically upon entering the shop (or anytime on keypress `J`).
 - **English & Chinese Support:** Switch between `English` and `Chinese` right inside `REPOConfig`.
@@ -32,7 +33,7 @@ Tracks every player's **Steps walked**, **KDA (Kills / Deaths / Assists)**, **Ru
 
 ### Option 1 — Thunderstore Mod Manager (Recommended)
 1. Open **Thunderstore Mod Manager** → **Settings** → **Profile** → **Import local mod**.
-2. Select `SquadBoard-2.1.1.zip` *(remove any older `StepBoard` copy to avoid duplicates)*.
+2. Select `SquadBoard-2.2.0.zip` *(remove any older `StepBoard` copy to avoid duplicates)*.
 3. Launch R.E.P.O. via **Start modded**.
 
 ### Option 2 — Manual Install

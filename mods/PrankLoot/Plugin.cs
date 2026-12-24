@@ -13,7 +13,9 @@ public enum PrankType
     RunawayHopper,
     BeybladeSpin,
     DelayedAmbush,
-    ArmedValuable
+    ArmedValuable,
+    MimicMonster,
+    LootVortex
 }
 
 [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
@@ -21,7 +23,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "local.prankloot";
     public const string PluginName = "PrankLoot";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.2.0";
 
     internal static ManualLogSource Log = null!;
     internal static Plugin Instance = null!;
@@ -38,6 +40,9 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<bool> EnableBeybladeSpin = null!;
     internal static ConfigEntry<bool> EnableDelayedAmbush = null!;
     internal static ConfigEntry<bool> EnableArmedValuable = null!;
+    internal static ConfigEntry<bool> EnableMimicMonster = null!;
+    internal static ConfigEntry<bool> EnableLootVortex = null!;
+    internal static ConfigEntry<bool> EnableRunawayCart = null!;
 
     // 3. Physics & Tuning
     internal static ConfigEntry<float> MinLaunchForce = null!;
@@ -52,6 +57,13 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<float> BeybladeDurationSeconds = null!;
     internal static ConfigEntry<float> DelayedMinSeconds = null!;
     internal static ConfigEntry<float> DelayedMaxSeconds = null!;
+    internal static ConfigEntry<float> MimicHuntDurationSeconds = null!;
+    internal static ConfigEntry<float> MimicMaxValuableValue = null!;
+    internal static ConfigEntry<float> VortexDurationSeconds = null!;
+    internal static ConfigEntry<float> VortexRadiusMeters = null!;
+    internal static ConfigEntry<float> RunawayCartChancePercent = null!;
+    internal static ConfigEntry<float> RunawayCartDurationSeconds = null!;
+    internal static ConfigEntry<float> RunawayCartSpeed = null!;
 
     private Harmony? _harmony;
 
@@ -65,17 +77,20 @@ public class Plugin : BaseUnityPlugin
         _harmony = new Harmony(PluginGuid);
         _harmony.PatchAll(typeof(Patches));
 
-        Log.LogInfo($"{PluginName} v{PluginVersion} loaded (100% host-only, 6 prank valuable types).");
+        Log.LogInfo($"{PluginName} v{PluginVersion} loaded (100% host-only, 9 prank types incl. Mimic Monster, Loot Vortex & Runaway Cart).");
     }
 
     private void Update()
     {
-        PrankManager.Tick(Time.deltaTime);
+        float dt = Time.deltaTime;
+        PrankManager.Tick(dt);
+        RunawayCartManager.Tick(dt);
     }
 
     private void OnDestroy()
     {
         PrankManager.Reset();
+        RunawayCartManager.Reset();
         _harmony?.UnpatchSelf();
     }
 
@@ -135,6 +150,24 @@ public class Plugin : BaseUnityPlugin
             "Armed Valuable Gunshot (10 HP)",
             true,
             "On first lift, briefly locks onto you like the Blind Huntsman and fires a surprise gunshot (default 10 HP damage + knockback + recoil + alerts nearby monsters), then glides back to its spot.");
+
+        EnableMimicMonster = Config.Bind(
+            "2. Prank Types",
+            "Mimic Monster (60s Hunt)",
+            true,
+            "True Mimic! On first lift, consumes a cheaper valuable and transforms it into a real scary monster (Robe, Headman, Reaper, Huntsman, or Laser Clown) that hunts you for 60 seconds before despawning!");
+
+        EnableLootVortex = Config.Bind(
+            "2. Prank Types",
+            "Loot Vortex (0 HP)",
+            true,
+            "Mini Black Hole! On first lift, pulls nearby loose valuables (break-protected) and gently tugs nearby players into a hilarious 4-second clump before letting go.");
+
+        EnableRunawayCart = Config.Bind(
+            "2. Prank Types",
+            "Runaway Cart (5s + Pit Teleport)",
+            true,
+            "Once per level, a cart being pulled with cargo inside can suddenly bolt forward for 5 seconds! Actively dodges pits; if it still falls into a pit, teleports the cart + cargo right in front of an alive teammate in another room!");
 
         // 3. Physics & Tuning
         MinLaunchForce = Config.Bind(
@@ -208,5 +241,47 @@ public class Plugin : BaseUnityPlugin
             "Delayed Ambush Max Fuse (Seconds)",
             8.0f,
             new ConfigDescription("Maximum delay after first lift before Delayed Ambush strikes.", new AcceptableValueRange<float>(3.0f, 20.0f)));
+
+        MimicHuntDurationSeconds = Config.Bind(
+            "3. Physics & Tuning",
+            "Mimic Hunt Duration (Seconds)",
+            60.0f,
+            new ConfigDescription("How many seconds a Mimic Monster hunts before cleanly despawning (default 60s = 1 minute).", new AcceptableValueRange<float>(15.0f, 180.0f)));
+
+        MimicMaxValuableValue = Config.Bind(
+            "3. Physics & Tuning",
+            "Mimic Max Valuable Price ($)",
+            3500.0f,
+            new ConfigDescription("Prefers valuables at or below this dollar value when arming a Mimic Monster so giant trophies aren't consumed.", new AcceptableValueRange<float>(500.0f, 25000.0f)));
+
+        VortexDurationSeconds = Config.Bind(
+            "3. Physics & Tuning",
+            "Loot Vortex Duration (Seconds)",
+            4.0f,
+            new ConfigDescription("How many seconds Loot Vortex pulls nearby valuables together.", new AcceptableValueRange<float>(1.5f, 10.0f)));
+
+        VortexRadiusMeters = Config.Bind(
+            "3. Physics & Tuning",
+            "Loot Vortex Pull Radius (Meters)",
+            6.0f,
+            new ConfigDescription("Pull radius in meters for Loot Vortex.", new AcceptableValueRange<float>(3.0f, 15.0f)));
+
+        RunawayCartChancePercent = Config.Bind(
+            "3. Physics & Tuning",
+            "Runaway Cart Chance (%)",
+            65.0f,
+            new ConfigDescription("Percent chance per level that a cart being pulled with cargo will go rogue once.", new AcceptableValueRange<float>(5.0f, 100.0f)));
+
+        RunawayCartDurationSeconds = Config.Bind(
+            "3. Physics & Tuning",
+            "Runaway Cart Duration (Seconds)",
+            5.0f,
+            new ConfigDescription("How many seconds a Runaway Cart bolts forward (default 5s).", new AcceptableValueRange<float>(2.0f, 12.0f)));
+
+        RunawayCartSpeed = Config.Bind(
+            "3. Physics & Tuning",
+            "Runaway Cart Turbo Speed (m/s)",
+            7.5f,
+            new ConfigDescription("Forward turbo speed of a Runaway Cart in m/s.", new AcceptableValueRange<float>(4.0f, 12.0f)));
     }
 }

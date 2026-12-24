@@ -227,6 +227,22 @@ internal static class Patches
         StepTracker.CreditExtractedHaulList();
     }
 
+    // Extraction Overcharge: boost surplus payout (+20%) & heal nearby squad (+15 HP) at 150%+ quota
+    [HarmonyPatch(typeof(ExtractionPoint), "CalculateSurplus")]
+    [HarmonyPostfix]
+    private static void ExtractionPoint_CalculateSurplus_Postfix(ExtractionPoint __instance, ref int __result)
+    {
+        if (!Plugin.Enabled.Value || !SemiFunc.IsMasterClientOrSingleplayer() || !SemiFunc.RunIsLevel()) return;
+        __result = OverchargeManager.EvaluateAndApply(__instance, __result);
+    }
+
+    [HarmonyPatch(typeof(StatsManager), nameof(StatsManager.StuffNeedingResetAtTheEndOfAScene))]
+    [HarmonyPostfix]
+    private static void StatsManager_SceneReset_Postfix()
+    {
+        OverchargeManager.Reset();
+    }
+
     private static PlayerAvatar? ResolveAttacker(HurtCollider hurtCollider)
     {
         var attacker = HurtPlayerCausingField(hurtCollider);

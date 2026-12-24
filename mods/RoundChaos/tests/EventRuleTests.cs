@@ -119,6 +119,21 @@ public class EventRuleTests
         return roll < 0.5f ? "Repair" : "Slam";
     }
 
+    private static float ComputeMostWantedOrbValue(float baseValue, float multiplier)
+    {
+        float val = baseValue > 0f ? baseValue : 2000f;
+        float boosted = (float)System.Math.Round((val * multiplier) / 100.0) * 100f;
+        return boosted < 100f ? 100f : boosted;
+    }
+
+    [Fact]
+    public void MostWantedOrbValue_DoublesAndRoundsToNearestHundred()
+    {
+        Assert.Equal(5000f, ComputeMostWantedOrbValue(2500f, 2.0f));
+        Assert.Equal(4400f, ComputeMostWantedOrbValue(2220f, 2.0f));
+        Assert.Equal(4000f, ComputeMostWantedOrbValue(0f, 2.0f));
+    }
+
     [Fact]
     public void PoltergeistAction_BalancesRepairAndSlam()
     {

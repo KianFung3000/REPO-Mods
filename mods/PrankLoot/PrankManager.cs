@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
+using Photon.Pun;
 using UnityEngine;
 
 namespace PrankLoot;
@@ -15,6 +16,7 @@ internal static class PrankManager
         LeadBrickActive,
         RunawayActive,
         BeybladeActive,
+        VortexActive,
         GunAiming,
         GunRecoil,
         Returning,
@@ -39,6 +41,14 @@ internal static class PrankManager
         public float ProtectUntil;
     }
 
+    private class ActiveMimic
+    {
+        public EnemyParent Parent = null!;
+        public PlayerAvatar? Target;
+        public float TimeRemaining;
+        public float PingTimer;
+    }
+
     private const float LungeHitDelay = 0.08f;
     private const float LungeTotalDuration = 0.28f;
     private const float LungeSpeed = 14.0f;
@@ -48,6 +58,7 @@ internal static class PrankManager
 
     private static readonly Dictionary<int, PrankEntry> EntriesById = new();
     private static readonly List<int> RemoveQueue = new(4);
+    private static readonly List<ActiveMimic> ActiveMimics = new(4);
 
     private static bool _wasInLevel;
     private static bool _armedThisLevel;
@@ -59,6 +70,14 @@ internal static class PrankManager
         AccessTools.FieldRefAccess<PlayerAvatar, PlayerTumble>("tumble");
     private static readonly AccessTools.FieldRef<PhysGrabObjectImpactDetector, PhysGrabObject> DetectorPhysGrabField =
         AccessTools.FieldRefAccess<PhysGrabObjectImpactDetector, PhysGrabObject>("physGrabObject");
+    private static readonly AccessTools.FieldRef<ValuableObject, float> ValuableDollarCurrentField =
+        AccessTools.FieldRefAccess<ValuableObject, float>("dollarValueCurrent");
+    private static readonly AccessTools.FieldRef<EnemyParent, bool> EnemyParentSetupDoneField =
+        AccessTools.FieldRefAccess<EnemyParent, bool>("SetupDone");
+    private static readonly AccessTools.FieldRef<EnemyParent, bool> EnemyParentSpawnedField =
+        AccessTools.FieldRefAccess<EnemyParent, bool>("Spawned");
+    private static readonly System.Reflection.MethodInfo? EnemyParentSpawnMethod =
+        AccessTools.Method(typeof(EnemyParent), "Spawn");
 
     public static void Reset()
     {
@@ -68,6 +87,7 @@ internal static class PrankManager
         }
         EntriesById.Clear();
         RemoveQueue.Clear();
+        ActiveMimics.Clear();
         _wasInLevel = false;
         _armedThisLevel = false;
         _armDelay = 0f;
@@ -88,6 +108,7 @@ internal static class PrankManager
                     or PrankPhase.LeadBrickActive
                     or PrankPhase.RunawayActive
                     or PrankPhase.BeybladeActive
+                    or PrankPhase.VortexActive
                     or PrankPhase.GunAiming
                     or PrankPhase.GunRecoil
                     or PrankPhase.Returning
@@ -155,6 +176,11 @@ internal static class PrankManager
             return;
         }
 
+        if (ActiveMimics.Count > 0)
+        {
+            TickActiveMimics(dt);
+        }
+
         if (EntriesById.Count == 0) return;
 
         float now = Time.unscaledTime;
@@ -189,6 +215,9 @@ internal static class PrankManager
                 case PrankPhase.BeybladeActive:
                     TickBeyblade(entry, dt, now);
                     break;
+                case PrankPhase.VortexActive:
+                    TickVortex(entry, dt, now);
+                    break;
                 case PrankPhase.GunAiming:
                     TickGunAiming(entry, dt, now);
                     break;
@@ -221,7 +250,9 @@ internal static class PrankManager
             Plugin.EnableRunawayHopper.Value,
             Plugin.EnableBeybladeSpin.Value,
             Plugin.EnableDelayedAmbush.Value,
-            Plugin.EnableArmedValuable.Value);
+            Plugin.EnableArmedValuable.Value,
+            Plugin.EnableMimicMonster.Value,
+            Plugin.EnableLootVortex.Value);
     }
 
     internal static List<PrankType> BuildEnabledPrankPool(
@@ -230,16 +261,35 @@ internal static class PrankManager
         bool runawayHopper,
         bool beybladeSpin,
         bool delayedAmbush,
-        bool armedValuable)
+        bool armedValuable,
+        bool mimicMonster,
+        bool lootVortex)
     {
-        var pool = new List<PrankType>(6);
+        var pool = new List<PrankType>(8);
         if (ambushBonk) pool.Add(PrankType.AmbushBonk);
         if (leadBrick) pool.Add(PrankType.LeadBrick);
         if (runawayHopper) pool.Add(PrankType.RunawayHopper);
         if (beybladeSpin) pool.Add(PrankType.BeybladeSpin);
         if (delayedAmbush) pool.Add(PrankType.DelayedAmbush);
         if (armedValuable) pool.Add(PrankType.ArmedValuable);
+        if (mimicMonster) pool.Add(PrankType.MimicMonster);
+        if (lootVortex) pool.Add(PrankType.LootVortex);
         return pool;
+    }
+
+    internal static bool IsScaryMimicSetupName(string? name)
+    {
+        if (string.IsNullOrEmpty(name)) return false;
+        // 5-monster Mimic pool: Robe, Headman (not HeadGrabber), Reaper (Runner), Huntsman (Hunter), Laser Clown (Beamer/Clown)
+        if (name.IndexOf("HeadGrabber", StringComparison.OrdinalIgnoreCase) >= 0) return false;
+        return name.IndexOf("Robe", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Head", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Runner", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Hunter", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Huntsman", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Beamer", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Clown", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     private static void ArmRandomValuablesForLevel()
@@ -273,11 +323,22 @@ internal static class PrankManager
 
             for (int i = 0; i < count; i++)
             {
-                int swapIdx = UnityEngine.Random.Range(i, candidates.Count);
-                (candidates[i], candidates[swapIdx]) = (candidates[swapIdx], candidates[i]);
+                var prankType = prankPool[UnityEngine.Random.Range(0, prankPool.Count)];
+
+                int pickIdx;
+                if (prankType == PrankType.MimicMonster)
+                {
+                    // Prefer a cheaper valuable so the true Mimic doesn't consume a giant $10K trophy
+                    pickIdx = FindPreferredCheapCandidateIndex(candidates, i, Plugin.MimicMaxValuableValue.Value);
+                }
+                else
+                {
+                    pickIdx = UnityEngine.Random.Range(i, candidates.Count);
+                }
+
+                (candidates[i], candidates[pickIdx]) = (candidates[pickIdx], candidates[i]);
 
                 var chosen = candidates[i];
-                var prankType = prankPool[UnityEngine.Random.Range(0, prankPool.Count)];
                 float origMass = chosen.massOriginal > 0.01f ? chosen.massOriginal : chosen.rb.mass;
 
                 EntriesById[chosen.GetInstanceID()] = new PrankEntry
@@ -353,6 +414,210 @@ internal static class PrankManager
                 entry.ProtectUntil = now + BreakProtectionSeconds;
                 Plugin.Log.LogInfo($"[ArmedValuable] '{entry.Obj.name}' locked onto player!");
                 break;
+
+            case PrankType.MimicMonster:
+                entry.Phase = PrankPhase.Done;
+                entry.ProtectUntil = now;
+                TriggerMimicTransform(entry);
+                break;
+
+            case PrankType.LootVortex:
+                entry.Phase = PrankPhase.VortexActive;
+                entry.SubTimer = 0f;
+                entry.ProtectUntil = now + Plugin.VortexDurationSeconds.Value + 2.0f;
+                Plugin.Log.LogInfo($"[LootVortex] '{entry.Obj.name}' turned into a mini black hole!");
+                break;
+        }
+    }
+
+    private static int FindPreferredCheapCandidateIndex(List<PhysGrabObject> candidates, int startIdx, float maxValue)
+    {
+        var cheapIndices = new List<int>();
+        int cheapestIdx = startIdx;
+        float cheapestVal = float.MaxValue;
+
+        for (int idx = startIdx; idx < candidates.Count; idx++)
+        {
+            var vo = candidates[idx].GetComponent<ValuableObject>();
+            float val = vo != null ? ValuableDollarCurrentField(vo) : 0f;
+            if (val < cheapestVal)
+            {
+                cheapestVal = val;
+                cheapestIdx = idx;
+            }
+            if (val <= maxValue)
+            {
+                cheapIndices.Add(idx);
+            }
+        }
+
+        if (cheapIndices.Count > 0)
+        {
+            return cheapIndices[UnityEngine.Random.Range(0, cheapIndices.Count)];
+        }
+        return cheapestIdx;
+    }
+
+    private static void TriggerMimicTransform(PrankEntry entry)
+    {
+        try
+        {
+            Vector3 spawnPos = entry.Obj.transform.position;
+            var setup = PickRandomScaryEnemySetup();
+            if (setup == null || setup.spawnObjects == null || setup.spawnObjects.Count == 0)
+            {
+                // Fallback to AmbushBonk if EnemyDirector pool isn't populated
+                Plugin.Log.LogWarning("[MimicMonster] No scary EnemySetup found in EnemyDirector; falling back to AmbushBonk.");
+                entry.Phase = PrankPhase.Lunging;
+                entry.ProtectUntil = Time.unscaledTime + BreakProtectionSeconds;
+                ApplyLungeVelocity(entry);
+                return;
+            }
+
+            var prefabRef = setup.spawnObjects[0];
+            if (prefabRef == null) return;
+
+            // Consume the fake valuable cleanly with a poof effect across all clients
+            var detector = entry.Obj.GetComponent<PhysGrabObjectImpactDetector>();
+            if (detector != null)
+            {
+                detector.DestroyObject(true, true);
+            }
+            else if (GameManager.Multiplayer() && PhotonNetwork.IsMasterClient)
+            {
+                PhotonNetwork.Destroy(entry.Obj.gameObject);
+            }
+            else
+            {
+                UnityEngine.Object.Destroy(entry.Obj.gameObject);
+            }
+
+            // Instantiate the real synced monster right where the valuable was!
+            GameObject? spawnedObj;
+            if (GameManager.Multiplayer())
+            {
+                spawnedObj = PhotonNetwork.InstantiateRoomObject(prefabRef.ResourcePath, spawnPos, Quaternion.identity, 0, null);
+            }
+            else
+            {
+                spawnedObj = prefabRef.Prefab != null
+                    ? UnityEngine.Object.Instantiate(prefabRef.Prefab, spawnPos, Quaternion.identity)
+                    : null;
+            }
+
+            if (spawnedObj == null)
+            {
+                Plugin.Log.LogWarning($"[MimicMonster] Failed to instantiate '{setup.name}'.");
+                return;
+            }
+
+            var parent = spawnedObj.GetComponent<EnemyParent>();
+            if (parent != null)
+            {
+                EnemyParentSetupDoneField(parent) = true;
+                var enemy = spawnedObj.GetComponentInChildren<Enemy>();
+                if (enemy != null)
+                {
+                    enemy.EnemyTeleported(spawnPos);
+                }
+
+                float huntDuration = Mathf.Clamp(Plugin.MimicHuntDurationSeconds.Value, 15.0f, 180.0f);
+                parent.SpawnedTimerSet(huntDuration);
+                parent.DespawnedTimerSet(999999f, false);
+                EnemyParentSpawnMethod?.Invoke(parent, null);
+
+                ActiveMimics.Add(new ActiveMimic
+                {
+                    Parent = parent,
+                    Target = entry.Victim,
+                    TimeRemaining = huntDuration,
+                    PingTimer = 0.25f
+                });
+
+                if (entry.Victim != null)
+                {
+                    EnemyDirector.instance?.SetInvestigate(entry.Victim.transform.position, 30f, false);
+                }
+
+                Plugin.Log.LogInfo($"[MimicMonster] Valuable transformed into '{setup.name}' for {huntDuration:0}s hunt!");
+            }
+        }
+        catch (Exception ex)
+        {
+            Plugin.Log.LogWarning($"[MimicMonster] Transform failed: {ex.Message}");
+        }
+    }
+
+    private static EnemySetup? PickRandomScaryEnemySetup()
+    {
+        if (EnemyDirector.instance == null) return null;
+
+        var matches = new List<EnemySetup>(8);
+        CollectScarySetups(EnemyDirector.instance.enemiesDifficulty3, matches);
+        CollectScarySetups(EnemyDirector.instance.enemiesDifficulty2, matches);
+        CollectScarySetups(EnemyDirector.instance.enemiesDifficulty1, matches);
+
+        if (matches.Count == 0) return null;
+        return matches[UnityEngine.Random.Range(0, matches.Count)];
+    }
+
+    private static void CollectScarySetups(List<EnemySetup>? source, List<EnemySetup> dest)
+    {
+        if (source == null) return;
+        for (int i = 0; i < source.Count; i++)
+        {
+            var s = source[i];
+            if (s == null || s.spawnObjects == null || s.spawnObjects.Count == 0) continue;
+            string? path = s.spawnObjects[0]?.ResourcePath;
+            if (IsScaryMimicSetupName(s.name) || IsScaryMimicSetupName(path))
+            {
+                if (!dest.Contains(s)) dest.Add(s);
+            }
+        }
+    }
+
+    private static void TickActiveMimics(float dt)
+    {
+        for (int i = ActiveMimics.Count - 1; i >= 0; i--)
+        {
+            var m = ActiveMimics[i];
+            if (m.Parent == null || m.Parent.gameObject == null)
+            {
+                ActiveMimics.RemoveAt(i);
+                continue;
+            }
+
+            m.TimeRemaining -= dt;
+            m.PingTimer -= dt;
+
+            if (m.TimeRemaining <= 0f)
+            {
+                try
+                {
+                    m.Parent.DespawnedTimerSet(999999f, false);
+                    if (EnemyParentSpawnedField(m.Parent))
+                    {
+                        m.Parent.Despawn();
+                    }
+                    Plugin.Log.LogInfo($"[MimicMonster] 30s hunt finished — despawned '{m.Parent.enemyName}'.");
+                }
+                catch { }
+                ActiveMimics.RemoveAt(i);
+                continue;
+            }
+
+            if (m.PingTimer <= 0f)
+            {
+                m.PingTimer = 2.5f;
+                if (m.Target != null && EnemyParentSpawnedField(m.Parent))
+                {
+                    try
+                    {
+                        EnemyDirector.instance?.SetInvestigate(m.Target.transform.position, 28f, false);
+                    }
+                    catch { }
+                }
+            }
         }
     }
 
@@ -494,6 +759,70 @@ internal static class PrankManager
             }
             entry.Phase = PrankPhase.Done;
             entry.ProtectUntil = now + 1.0f;
+        }
+    }
+
+    private static void TickVortex(PrankEntry entry, float dt, float now)
+    {
+        entry.PhaseTimer += dt;
+        entry.SubTimer += dt;
+
+        Vector3 center = entry.Obj.transform.position;
+        var centerRb = entry.Obj.rb;
+        if (centerRb != null && !centerRb.isKinematic)
+        {
+            // Hover slightly & spin smoothly like a mini black hole
+            centerRb.linearVelocity = Vector3.Lerp(centerRb.linearVelocity, Vector3.up * 0.4f, Mathf.Clamp01(dt * 6f));
+            centerRb.angularVelocity = new Vector3(0f, 18f, 0f);
+        }
+
+        // Pull nearby loose valuables (break-protected!) every 0.08s
+        if (entry.SubTimer >= 0.08f)
+        {
+            entry.SubTimer = 0f;
+            float radius = Mathf.Clamp(Plugin.VortexRadiusMeters.Value, 3.0f, 15.0f);
+            float radiusSq = radius * radius;
+
+            try
+            {
+                var valuables = UnityEngine.Object.FindObjectsByType<ValuableObject>(FindObjectsSortMode.None);
+                if (valuables != null)
+                {
+                    for (int i = 0; i < valuables.Length; i++)
+                    {
+                        var v = valuables[i];
+                        if (v == null || v.gameObject == null) continue;
+                        var pgo = v.GetComponent<PhysGrabObject>();
+                        if (pgo == null || pgo == entry.Obj || pgo.rb == null || pgo.rb.isKinematic) continue;
+
+                        Vector3 toCenter = center - pgo.transform.position;
+                        float distSq = toCenter.sqrMagnitude;
+                        if (distSq > radiusSq || distSq < 0.16f) continue;
+
+                        // Protect every pulled valuable from impact damage & clinking spam!
+                        var det = pgo.GetComponent<PhysGrabObjectImpactDetector>();
+                        if (det != null)
+                        {
+                            det.ImpactDisable(1.2f);
+                            det.OverrideImpactAudioDisable(0.5f);
+                        }
+
+                        Vector3 pullDir = toCenter.normalized;
+                        pgo.rb.linearVelocity = Vector3.Lerp(pgo.rb.linearVelocity, pullDir * 7.5f + Vector3.up * 1.4f, 0.45f);
+                    }
+                }
+            }
+            catch { }
+        }
+
+        if (entry.PhaseTimer >= Mathf.Max(1.0f, Plugin.VortexDurationSeconds.Value))
+        {
+            if (centerRb != null && !centerRb.isKinematic)
+            {
+                centerRb.angularVelocity = Vector3.zero;
+            }
+            entry.Phase = PrankPhase.Done;
+            entry.ProtectUntil = now + 2.0f;
         }
     }
 

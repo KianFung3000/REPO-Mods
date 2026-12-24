@@ -17,7 +17,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "local.squadboard";
     public const string PluginName = "SquadBoard";
-    public const string PluginVersion = "2.1.1";
+    public const string PluginVersion = "2.2.0";
 
     internal static ManualLogSource Log = null!;
     internal static Plugin Instance = null!;
@@ -47,6 +47,14 @@ public class Plugin : BaseUnityPlugin
     internal static ConfigEntry<float> HudOffsetX = null!;
     internal static ConfigEntry<float> HudOffsetY = null!;
     internal static ConfigEntry<float> HudScale = null!;
+
+    // Extraction Overcharge
+    internal static ConfigEntry<bool> EnableExtractionOvercharge = null!;
+    internal static ConfigEntry<float> OverchargeThresholdPercent = null!;
+    internal static ConfigEntry<float> OverchargeSurplusBonusPercent = null!;
+    internal static ConfigEntry<int> OverchargeHealHP = null!;
+    internal static ConfigEntry<float> OverchargeHealRadiusMeters = null!;
+    internal static ConfigEntry<bool> OverchargeAnnounceOnTruckScreen = null!;
 
     private Harmony? _harmony;
     private float _lastReportTime = -10f;
@@ -220,5 +228,41 @@ public class Plugin : BaseUnityPlugin
             "HUD Scale",
             1.0f,
             new ConfigDescription("Scale multiplier for the local HUD panel.", new AcceptableValueRange<float>(0.6f, 2.0f)));
+
+        EnableExtractionOvercharge = Config.Bind(
+            "4. Extraction Overcharge",
+            "Enable Extraction Overcharge",
+            true,
+            "Completing an Extraction Point at 150%+ of quota triggers a Jackpot Surge: extra +20% surplus cash + heals nearby teammates!");
+
+        OverchargeThresholdPercent = Config.Bind(
+            "4. Extraction Overcharge",
+            "Overcharge Quota Threshold (%)",
+            150.0f,
+            new ConfigDescription("Minimum percent of extraction quota needed to trigger Overcharge (default 150%).", new AcceptableValueRange<float>(110.0f, 300.0f)));
+
+        OverchargeSurplusBonusPercent = Config.Bind(
+            "4. Extraction Overcharge",
+            "Extra Surplus Bonus (%)",
+            20.0f,
+            new ConfigDescription("Extra bonus percent added on top of the extraction surplus payout (default 20%).", new AcceptableValueRange<float>(5.0f, 100.0f)));
+
+        OverchargeHealHP = Config.Bind(
+            "4. Extraction Overcharge",
+            "Nearby Teammate Heal (HP)",
+            15,
+            new ConfigDescription("HP healed to each alive teammate near the overcharged extraction point (default 15 HP).", new AcceptableValueRange<int>(0, 100)));
+
+        OverchargeHealRadiusMeters = Config.Bind(
+            "4. Extraction Overcharge",
+            "Heal Radius (Meters)",
+            15.0f,
+            new ConfigDescription("Distance in meters around the extraction point to heal alive teammates.", new AcceptableValueRange<float>(3.0f, 50.0f)));
+
+        OverchargeAnnounceOnTruckScreen = Config.Bind(
+            "4. Extraction Overcharge",
+            "Announce On Truck Screen",
+            true,
+            "Quietly post Extraction Overcharge rewards onto the Taxman Truck TV screen (no player robot TTS).");
     }
 }

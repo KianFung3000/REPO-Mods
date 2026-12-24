@@ -48,12 +48,18 @@ Triggers automatically the moment the **last extraction finishes** and everyone 
 | **Shockwave Break** | 震撼突围 | Extraction blast stuns (`6s`) and launches active monsters across the map for a clean head start! |
 | **Zero-G Escape** | 失重撤离 | Flips gravity to `35%` Moon Gravity for a chaotic float-sprint back to the van *(skipped if Moon Gravity is already active)*. |
 
+## Most Wanted Bounty (Per-Level Monster Contract)
+
+Every level, the Taxman quietly puts a **Most Wanted** bounty on **1 monster type actually present in the current map** (shown on the Taxman Truck TV and `F8` host HUD):
+- Killing the Most Wanted monster boosts its dropped **Soul Orb (`EnemyValuable`)** to **`2.0×` dollar value** (synced to all vanilla teammates) and grants a **`5s` shatter-protection shield** so high-strength players don't accidentally smash it!
+- Completion pops a silent native `BigMessageUI` banner for the host and posts a quiet Truck TV update (zero player robot TTS).
+
 ---
 
 ## Installation
 
 1. Open **Thunderstore Mod Manager** → **Settings** → **Profile** → **Import local mod**.
-2. Select `RoundChaos-1.2.5.zip`.
+2. Select `RoundChaos-1.3.0.zip`.
 3. Launch R.E.P.O. via **Start modded**.
 
 ## Documentation

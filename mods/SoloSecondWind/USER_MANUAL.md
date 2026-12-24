@@ -20,4 +20,12 @@
 - **`Revive Delay (Seconds)`** (`10`, range `1–300`) — Countdown seconds before reviving once your head lands on the floor.
 - **`Post-Revive Invincibility (Seconds)`** (`5.0`, range `1.0–15.0`) — Seconds of invincibility & enemy stealth after reviving.
 
+### `[2. Last Man Standing (Co-op)]`
+- **`Enable Last Man Standing`** (`true`) — Activates in multiplayer (`2+` players) when only 1 survivor remains alive.
+- **`Show Last Man Standing HUD`** (`true`) — Displays a golden `LAST MAN STANDING` banner on the host screen while active.
+- **`Instant Clutch Heal (HP)`** (`35`, range `0–100`) & **`Activation Shield (Seconds)`** (`2.0`)
+- **`Damage Reduction`** (`0.35`, range `0–0.75`) — Reduces incoming damage by 35% (synced to vanilla teammates).
+- **`Ongoing Regen (HP / Interval)`** (`2 HP` every `3.0s`)
+- **`Host Speed Multiplier / Bonus Stamina Regen`** (`1.25×` / `12/s`)
+
 *(For developers: see [DEVELOPER_MANUAL.md](DEVELOPER_MANUAL.md) for architecture, Harmony hooks, `build.ps1`, and `xUnit` tests.)*

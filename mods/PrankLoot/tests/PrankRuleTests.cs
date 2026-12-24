@@ -42,7 +42,7 @@ public class PrankRuleTests
         Assert.Equal(0, ChoosePrankCount(10, 0, 0, 0.5f));
     }
 
-    private static int CountEnabledPranks(bool bonk, bool lead, bool runaway, bool spin, bool delayed, bool gun)
+    private static int CountEnabledPranks(bool bonk, bool lead, bool runaway, bool spin, bool delayed, bool gun, bool mimic, bool vortex)
     {
         int n = 0;
         if (bonk) n++;
@@ -51,14 +51,66 @@ public class PrankRuleTests
         if (spin) n++;
         if (delayed) n++;
         if (gun) n++;
+        if (mimic) n++;
+        if (vortex) n++;
         return n;
+    }
+
+    private static bool IsScaryMimicSetupName(string? name)
+    {
+        if (string.IsNullOrEmpty(name)) return false;
+        if (name.IndexOf("HeadGrabber", StringComparison.OrdinalIgnoreCase) >= 0) return false;
+        return name.IndexOf("Robe", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Head", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Runner", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Reaper", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Hunter", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Huntsman", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Beamer", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("Clown", StringComparison.OrdinalIgnoreCase) >= 0;
     }
 
     [Fact]
     public void EnabledPrankPool_RespectsIndividualToggles()
     {
-        Assert.Equal(6, CountEnabledPranks(true, true, true, true, true, true));
-        Assert.Equal(0, CountEnabledPranks(false, false, false, false, false, false));
-        Assert.Equal(3, CountEnabledPranks(true, false, true, false, false, true));
+        Assert.Equal(8, CountEnabledPranks(true, true, true, true, true, true, true, true));
+        Assert.Equal(0, CountEnabledPranks(false, false, false, false, false, false, false, false));
+        Assert.Equal(4, CountEnabledPranks(true, false, true, false, false, false, true, true));
+    }
+
+    [Theory]
+    [InlineData("Enemy - Robe", true)]
+    [InlineData("Enemy - Head", true)]
+    [InlineData("Enemy - Runner", true)]
+    [InlineData("Enemy - Hunter", true)]
+    [InlineData("Enemy - Beamer", true)]
+    [InlineData("Enemy - Gnome", false)]
+    [InlineData("Enemy - Duck", false)]
+    [InlineData("EnemyHeadGrabber", false)]
+    public void ScaryMimicPool_MatchesExactlyTheFiveNightmareMonsters(string name, bool expected)
+    {
+        Assert.Equal(expected, IsScaryMimicSetupName(name));
+    }
+
+    private static bool IsDifferentRoom(int[] cartRoomIds, int[] playerRoomIds)
+    {
+        if (cartRoomIds.Length == 0 || playerRoomIds.Length == 0) return false;
+        foreach (int p in playerRoomIds)
+        {
+            foreach (int c in cartRoomIds)
+            {
+                if (p == c) return false;
+            }
+        }
+        return true;
+    }
+
+    [Fact]
+    public void RunawayCart_DifferentRoomCheck_MatchesExpected()
+    {
+        Assert.True(IsDifferentRoom(new[] { 101 }, new[] { 202 }));
+        Assert.False(IsDifferentRoom(new[] { 101, 102 }, new[] { 102 }));
+        Assert.False(IsDifferentRoom(Array.Empty<int>(), new[] { 202 }));
+        Assert.False(IsDifferentRoom(new[] { 101 }, Array.Empty<int>()));
     }
 }

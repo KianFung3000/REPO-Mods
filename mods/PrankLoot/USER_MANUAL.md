@@ -2,7 +2,7 @@
 
 ## 1. Host-Only & Vanilla Compatibility
 - **Only the host needs `PrankLoot` installed.**
-- All 6 prank types use vanilla host-side physics, `TumbleRequest/TumbleForce`, and `PlayerHealth.HurtOther` RPCs so vanilla friends experience every bonk, spin, heavy brick, runaway hop, delayed ambush, and surprise gunshot cleanly with zero disconnects.
+- All 9 prank types use vanilla host-side physics, `PhysGrabObject.Teleport`, `TumbleRequest/TumbleForce`, `PlayerHealth.HurtOther` RPCs, and vanilla `PhotonNetwork.InstantiateRoomObject` enemy spawning so vanilla friends experience every prank cleanly with zero disconnects.
 
 ## 2. How It Works
 - ~2.5 seconds after a playable level enters `Main` state, `PrankLoot` secretly arms **1–2 random valuables** (never more than half the valuables on the map).
@@ -22,6 +22,9 @@
 - **`Beyblade Spin (0 HP)`** (`true`) — Wild power-drill spin in your grip for `3s`.
 - **`Delayed Ambush (0 HP)`** (`true`) — Normal on first lift, then ambushes you `5–8s` later!
 - **`Armed Valuable Gunshot (10 HP)`** (`true`) — Brief Huntsman-style aim lock, `10 HP` gunshot + knockback + recoil + monster noise alert, then glides back to origin.
+- **`Mimic Monster (60s Hunt)`** (`true`) — True Mimic! Prefers cheaper valuables (`≤ $3.5K`), consumes the fake valuable on first lift, and transforms it into **Robe**, **Headman**, **Reaper**, **Huntsman**, or **Laser Clown** to hunt you for `60s` (1 minute) before cleanly despawning.
+- **`Loot Vortex (0 HP)`** (`true`) — Mini Black Hole! Hovers and pulls nearby loose valuables within `6m` (break-protected) into a funny `4s` clump before releasing them safely.
+- **`Runaway Cart (5s + Pit Teleport)`** (`true`) — Once per level (`65%` chance), a pulled cart with cargo bolts forward for `5s` (break-protected), actively dodging pits; if it falls into a pit anyway, teleports the cart + all cargo in front of an alive teammate in a **different room** (or back to the last safe floor if solo / same room).
 
 ### `[3. Physics & Tuning]`
 - **`Min / Max Random Launch Force`** (`10.0` / `24.0`)
@@ -32,3 +35,7 @@
 - **`Runaway Hopper Duration`** (`4.0s`)
 - **`Beyblade Spin Duration`** (`3.0s`)
 - **`Delayed Ambush Min / Max Fuse`** (`5.0s` / `8.0s`)
+- **`Mimic Hunt Duration (Seconds)`** (`60.0s`, range `15–180s`)
+- **`Mimic Max Valuable Price ($)`** (`3500`, range `500–25000`)
+- **`Loot Vortex Duration / Pull Radius`** (`4.0s` / `6.0m`)
+- **`Runaway Cart Chance / Duration / Turbo Speed`** (`65%` / `5.0s` / `7.5 m/s`)

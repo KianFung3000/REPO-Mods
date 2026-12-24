@@ -2,6 +2,11 @@
 
 All notable changes to **SoloSecondWind** are documented in this file.
 
+## [2.1.0] - 2026-12-24
+
+### Added
+- **Co-op Last Man Standing:** Integrated multiplayer sole-survivor clutch mode directly into `SoloSecondWind`! When `2+` players are in a run and only **1 survivor remains alive**, automatically grants `+35 HP` instant heal, `2s` activation shield, `-35%` incoming damage reduction, quiet `+2 HP / 3s` regen (100% synced to vanilla friends), plus `+25%` host speed & bonus stamina regen and a golden `LAST MAN STANDING` HUD banner — cleanly turning off the moment a teammate is revived or on returning to shop/lobby.
+
 ## [2.0.1] - 2026-12-22
 
 ### Fixed

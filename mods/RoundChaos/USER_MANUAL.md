@@ -20,6 +20,7 @@
 - **`2. Chaos Events`:** Individual on/off switch for all 12 Slot 1 events.
 - **`2b. World Modifiers (Slot 2)`:** Master toggle for Slot 2 + individual toggles for *Moon Gravity*, *Heavy Gravity*, *Poltergeist* (every ~20s either slams a nearby intact door OR spookily repairs a broken door back onto its hinges), *Loudmouth*, *Camp Eject (Ragdoll Yeet)*, *Hot Potato (Co-op TTS)*, *Healing Pulse*, and *Paper Monsters*.
 - **`2c. Extraction Panic (Slot 3)`:** Master toggle + individual switches for *Adrenaline Escape*, *Collapse Tremors*, *Express Escape*, *Shockwave Break*, and *Zero-G Escape*.
+- **`2d. Most Wanted Bounty`:** Enable/disable the per-level **Most Wanted** monster contract, customize `Soul Orb Value Multiplier` (`2.0×` default, `1.25–5.0×`) and `Soul Orb Shatter Shield (Seconds)` (`5s` default, `1–15s`).
 - **`3. Tuning`:** Customize every multiplier (including `60%` Moon Gravity and `140%` Heavy Gravity defaults), `Stabilize Carts In Heavy Gravity` (enabled by default so actively pulled carts & cargo stay smooth while sprinting), HP heal, Loudmouth interval (`90s` default, `10–300s` range), Hot Potato cooldown (`180s` / 3 min default, `15–300s` range) & fuse, Express Escape timer/bonus, Tremor interval, Shockwave stun duration, and `$K` cash bounty.
 - **`4. HUD`:** `HUD Offset X`, `HUD Offset Y`, `HUD Scale`.
 

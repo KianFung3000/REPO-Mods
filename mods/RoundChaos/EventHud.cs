@@ -168,10 +168,11 @@ internal static class EventHud
             escapeStatus = zh ? $" (已赚 +${EventManager.TotalEscapeBonusK}K)" : $" (Earned +${EventManager.TotalEscapeBonusK}K)";
         }
 
+        bool hasBounty = Plugin.EnableMostWanted.Value && MostWantedManager.HasTarget;
         int slotCount = (hasSlot1 ? 1 : 0) + (hasSlot2 ? 1 : 0) + (hasSlot3 ? 1 : 0);
         float scale = Mathf.Clamp(Plugin.HudScale.Value, 0.6f, 2.0f);
         float width = 460f;
-        float height = 10f + slotCount * 42f;
+        float height = 10f + slotCount * 42f + (hasBounty ? 24f : 0f);
         float padding = 10f;
 
         float screenW = Screen.width / scale;
@@ -211,6 +212,18 @@ internal static class EventHud
                 string tag3 = zh ? $"撤离 • {name3}{escapeStatus}" : $"ESCAPE • {name3}{escapeStatus}";
                 GUI.Label(new Rect(x + padding, curY, width - 85f, 20f), tag3, _escapeTitleStyle);
                 GUI.Label(new Rect(x + padding, curY + 20f, width - padding * 2f, 20f), desc3, _descStyle);
+                curY += 42f;
+            }
+
+            if (hasBounty)
+            {
+                string status = MostWantedManager.BountyCompleted
+                    ? (zh ? "✓ 已击杀" : "✓ CLAIMED")
+                    : $"{Plugin.MostWantedOrbMultiplier.Value:0.#}x";
+                string bountyText = zh
+                    ? $"通缉 • {MostWantedManager.TargetEnemyName} ({status})"
+                    : $"WANTED • {MostWantedManager.TargetEnemyName} ({status})";
+                GUI.Label(new Rect(x + padding, curY + 2f, width - padding * 2f, 20f), bountyText, _descStyle);
             }
         }
         finally

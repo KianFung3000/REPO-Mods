@@ -2,6 +2,11 @@
 
 All notable changes to **SquadBoard** *(formerly StepBoard / HostStepCounter)* are documented in this file.
 
+## [2.2.0] - 2026-12-24
+
+### Added
+- **Extraction Overcharge (`4. Extraction Overcharge`):** Completing an Extraction Point at **`150%+` of quota** (configurable `110–300%`) triggers a Jackpot Surge: adds **`+20%` bonus cash** on top of the extraction surplus payout (synced natively via `ExtractionPointSurplusRPC`), heals every alive teammate within `15m` by **`+15 HP`** (`PlayerHealth.HealOther`), pops a silent native `BigMessageUI` banner for the host, and posts a quiet Taxman Truck TV summary (zero player robot TTS).
+
 ## [2.1.1] - 2026-12-22
 
 ### Fixed

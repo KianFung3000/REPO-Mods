@@ -2,6 +2,11 @@
 
 All notable changes to **RoundChaos** are documented in this file.
 
+## [1.3.0] - 2026-12-24
+
+### Added
+- **Most Wanted Bounty (`2d. Most Wanted Bounty`):** Every level, the Taxman puts a **Most Wanted** bounty on 1 monster type actually present in the current map (announced quietly on the Truck TV + compact line in the `F8` host HUD). Eliminating it boosts its dropped Soul Orb (`EnemyValuable`) value to **`2.0×`** (synced to vanilla teammates via `DollarValueSetRPC`), grants a **`5s` shatter-protection shield** so high-strength players don't accidentally smash the drop, and pops a native `BigMessageUI` banner for the host + Truck TV completion alert (zero player robot TTS).
+
 ## [1.2.5] - 2026-12-24
 
 ### Changed

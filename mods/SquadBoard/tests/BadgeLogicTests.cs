@@ -224,4 +224,27 @@ public class BadgeLogicTests
 
         Assert.Equal(3100, best);
     }
+
+    private static int ComputeOverchargedSurplus(int haulGoal, int haulCurrent, float thresholdPct, float bonusPct)
+    {
+        int baseSurplus = Math.Max(0, haulCurrent - haulGoal);
+        if (haulGoal <= 0 || baseSurplus <= 0) return baseSurplus;
+        int minRequired = (int)Math.Ceiling(haulGoal * (thresholdPct / 100.0));
+        if (haulCurrent < minRequired) return baseSurplus;
+        int bonus = Math.Max(100, (int)Math.Round(baseSurplus * (bonusPct / 100.0)));
+        return baseSurplus + bonus;
+    }
+
+    [Fact]
+    public void ExtractionOvercharge_TriggersAt150PercentAndAdds20PercentSurplus()
+    {
+        // Goal $10,000, Haul $14,900 (149%) -> normal surplus $4,900
+        Assert.Equal(4900, ComputeOverchargedSurplus(10000, 14900, 150f, 20f));
+
+        // Goal $10,000, Haul $15,000 (150%) -> surplus $5,000 + 20% ($1,000) = $6,000
+        Assert.Equal(6000, ComputeOverchargedSurplus(10000, 15000, 150f, 20f));
+
+        // Goal $10,000, Haul $20,000 (200%) -> surplus $10,000 + 20% ($2,000) = $12,000
+        Assert.Equal(12000, ComputeOverchargedSurplus(10000, 20000, 150f, 20f));
+    }
 }

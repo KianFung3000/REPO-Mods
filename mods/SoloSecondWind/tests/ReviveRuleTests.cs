@@ -53,4 +53,36 @@ public class ReviveRuleTests
     {
         Assert.Equal(expectedCanRevive, IsGroundedForRevive(verticalVelocity, nativeGrounded, rayHitFloor, settledSeconds));
     }
+
+    private static bool ShouldActivateLastManStanding(int totalPlayers, int alivePlayers, bool inPlayableLevel)
+    {
+        return inPlayableLevel && totalPlayers >= 2 && alivePlayers == 1;
+    }
+
+    private static int ApplyDamageReduction(int incomingDamage, float reductionFraction)
+    {
+        if (incomingDamage <= 0) return incomingDamage;
+        float clamped = System.Math.Max(0f, System.Math.Min(0.75f, reductionFraction));
+        int reduced = (int)System.Math.Round(incomingDamage * (1f - clamped));
+        return System.Math.Max(1, reduced);
+    }
+
+    [Fact]
+    public void LastManStanding_OnlyActivatesInMultiplayerWithOneSurvivor()
+    {
+        Assert.False(ShouldActivateLastManStanding(1, 1, true));
+        Assert.False(ShouldActivateLastManStanding(3, 2, true));
+        Assert.False(ShouldActivateLastManStanding(3, 0, true));
+        Assert.False(ShouldActivateLastManStanding(3, 1, false));
+        Assert.True(ShouldActivateLastManStanding(2, 1, true));
+        Assert.True(ShouldActivateLastManStanding(4, 1, true));
+    }
+
+    [Fact]
+    public void LastManDamageReduction_ReducesAndFloorsAtOne()
+    {
+        Assert.Equal(65, ApplyDamageReduction(100, 0.35f));
+        Assert.Equal(1, ApplyDamageReduction(1, 0.75f));
+        Assert.Equal(0, ApplyDamageReduction(0, 0.35f));
+    }
 }

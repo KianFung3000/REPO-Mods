@@ -34,4 +34,33 @@ internal static class Patches
             AllPlayersDeadCheckDisabledField(__instance) = __state.PreviousValue;
         }
     }
+
+    [HarmonyPatch(typeof(PlayerHealth), nameof(PlayerHealth.Hurt))]
+    [HarmonyPrefix]
+    private static void PlayerHealth_Hurt_Prefix(PlayerHealth __instance, ref int damage)
+    {
+        if (!Plugin.Enabled.Value || !Plugin.EnableLastManStanding.Value) return;
+        if (!SemiFunc.IsMasterClientOrSingleplayer()) return;
+        if (!LastManManager.IsLastSurvivorHealth(__instance)) return;
+
+        damage = LastManManager.ApplyDamageReduction(damage, Plugin.LastManDamageReduction.Value);
+    }
+
+    [HarmonyPatch(typeof(PlayerHealth), nameof(PlayerHealth.HurtOther))]
+    [HarmonyPrefix]
+    private static void PlayerHealth_HurtOther_Prefix(PlayerHealth __instance, ref int damage)
+    {
+        if (!Plugin.Enabled.Value || !Plugin.EnableLastManStanding.Value) return;
+        if (!SemiFunc.IsMasterClientOrSingleplayer()) return;
+        if (!LastManManager.IsLastSurvivorHealth(__instance)) return;
+
+        damage = LastManManager.ApplyDamageReduction(damage, Plugin.LastManDamageReduction.Value);
+    }
+
+    [HarmonyPatch(typeof(StatsManager), nameof(StatsManager.StuffNeedingResetAtTheEndOfAScene))]
+    [HarmonyPostfix]
+    private static void StatsManager_SceneReset_Postfix()
+    {
+        LastManManager.Reset();
+    }
 }

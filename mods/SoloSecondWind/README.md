@@ -13,6 +13,7 @@ When you play **alone** (`PlayerCount <= 1` — works in singleplayer AND when h
 - **Unlimited Solo Revives & Safe Game-Over Pause:** Cleanly pauses R.E.P.O.'s solo Game Over while counting down (`10s` default) and never leaves game flags dirty if a friend joins or you exit.
 - **Floor-Only Grounded Revive:** Waits until your death head has landed on solid floor (never revives mid-air while falling into or bouncing out of a pit — shows `Waiting to land on floor...` on the HUD until grounded!).
 - **Full Max HP + 5s Spawn Protection:** Restores **100% Max HP** on revive and grants **`5s` invincibility & monster stealth** so enemies don't immediately insta-kill you.
+- **Co-op Last Man Standing (`2+` Players, 1 Survivor Left):** When all teammates fall in multiplayer, the sole survivor automatically gets **`+35 HP` instant heal**, **`2s` activation shield**, **`-35%` incoming damage reduction**, quiet **`+2 HP / 3s` regen** (100% synced to vanilla friends!), plus **`+25%` speed & stamina regen** for the host and a golden `LAST MAN STANDING` banner until a teammate is revived!
 - **Center-Screen Countdown Overlay:** Clean emerald progress bar showing remaining seconds and a brief `SECOND WIND ACTIVATED!` toast (auto-hides in pause/settings menus).
 
 ---
@@ -20,7 +21,7 @@ When you play **alone** (`PlayerCount <= 1` — works in singleplayer AND when h
 ## Installation
 
 1. Uninstall `Mao_Die_HQ-ReviveCountdown` — it is no longer needed!
-2. In **Thunderstore Mod Manager** → **Settings** → **Profile** → **Import local mod** → select `SoloSecondWind-2.0.1.zip`.
+2. In **Thunderstore Mod Manager** → **Settings** → **Profile** → **Import local mod** → select `SoloSecondWind-2.1.0.zip`.
 3. Launch R.E.P.O. via **Start modded**.
 
 ## Documentation

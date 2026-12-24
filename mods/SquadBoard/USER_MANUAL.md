@@ -48,6 +48,7 @@ Tracking runs automatically during exploration levels (`RunIsLevel`) for every p
 - **Generate Yearly Recap HTML** (`true`) — Auto-generate `Recap_<YYYY>.html` after every completed level.
 - **Mirror Recap To Documents** (`true`) — Also mirror `Recap_<YYYY>.html` to `Documents\REPO_SquadBoard\` for easy access.
 - **Steps Per Meter** (`1.35`) / **Sprint Speed Threshold** (`3.8`).
+- **`4. Extraction Overcharge`:** `Enable Extraction Overcharge` (`true`), `Overcharge Quota Threshold (%)` (`150%`), `Extra Surplus Bonus (%)` (`20%`), `Nearby Teammate Heal (HP)` (`15`), `Heal Radius (Meters)` (`15m`), `Announce On Truck Screen` (`true`).
 - **HUD Offset X / Y** (`0` / `0`) & **HUD Scale** (`1.0`).
 
 *(For developers: see [DEVELOPER_MANUAL.md](DEVELOPER_MANUAL.md) for architecture, `build.ps1`, and unit tests.)*
