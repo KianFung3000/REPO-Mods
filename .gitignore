@@ -1,0 +1,7 @@
+bin/
+obj/
+package/
+*.zip
+.vs/
+*.user
+*.suo

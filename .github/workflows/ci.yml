@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run all 6 R.E.P.O. mod unit test suites
+        shell: pwsh
+        run: |
+          $projects = @(
+            "mods/WeaponGrind/tests/WeaponGrind.Tests.csproj",
+            "mods/RoundChaos/tests/RoundChaos.Tests.csproj",
+            "mods/SquadBoard/tests/StepBoard.Tests.csproj",
+            "mods/SoloSecondWind/tests/SoloSecondWind.Tests.csproj",
+            "mods/ShrinkCart/tests/ShrinkCart.Tests.csproj",
+            "mods/PrankLoot/tests/PrankLoot.Tests.csproj"
+          )
+          foreach ($p in $projects) {
+            Write-Host "=== Testing $p ==="
+            dotnet test $p -c Release --nologo
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
