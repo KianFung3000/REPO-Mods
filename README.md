@@ -16,7 +16,7 @@ A collection of **100% host-only, vanilla-friend compatible** mods for **R.E.P.O
 | **[SquadBoard](mods/SquadBoard)** | Squad Stats & Recap | `v2.2.0` | Squad scoreboard, KDA/revive/dead-time tracker, skill & co-op shame badges, rivalry streaks, **Extraction Overcharge** (`150%+` → `+20%` surplus & `+15 HP` heal) & auto-generated Wrapped HTML Yearly Recap |
 | **[ShrinkCart](mods/ShrinkCart)** | Cart QoL | `v1.2.0` | Null-safe cart item shrinker (`0.35×` default, `2.5s` bump-safe grace, silent collision protection) + host-only `CartSprintSync` |
 | **[SoloSecondWind](mods/SoloSecondWind)** | Survival Clutch | `v2.1.0` | Standalone solo auto-revive countdown (`10s`, full HP, `5s` shield) **+ Co-op Last Man Standing** clutch boost when 1 survivor remains in multiplayer |
-| **[HostHUD](mods/HostHUD)** | Unified Host HUD | `v1.0.0` | Unified 6-page host-only dashboard (`B` toggle, `V` prev, `N` next) displaying live status from all 6 mods in one clean overlay |
+| **[HostHUD](mods/HostHUD)** | Unified Host HUD | `v1.0.1` | Unified 6-page host-only dashboard (`F9` toggle, `[` prev, `]` next) displaying live status from all 6 mods in one clean overlay |
 
 ---
 
@@ -31,7 +31,7 @@ REPO-Mods/
 │   ├── SquadBoard/        # Squad leaderboard, badges & HTML recap
 │   ├── ShrinkCart/        # Null-safe cart shrinker & CartSprintSync
 │   ├── SoloSecondWind/    # Solo auto-revive + Co-op Last Man Standing clutch
-│   └── HostHUD/           # Unified 6-page host-only dashboard (B/V/N)
+│   └── HostHUD/           # Unified 6-page host-only dashboard (F9 / [ / ])
 ├── build-all.ps1          # Run all unit tests & build/package all 7 mods
 └── .github/workflows/ci.yml
 ```

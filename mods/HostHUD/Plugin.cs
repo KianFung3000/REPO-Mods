@@ -24,7 +24,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "local.hosthud";
     public const string PluginName = "HostHUD";
-    public const string PluginVersion = "1.0.0";
+    public const string PluginVersion = "1.0.1";
 
     internal static ManualLogSource Log = null!;
     internal static Plugin Instance = null!;
@@ -131,9 +131,9 @@ public class Plugin : BaseUnityPlugin
         ShowOnStart = Config.Bind("1. General", "Show On Start", true, "Whether HostHUD starts visible when entering a game.");
         Language = Config.Bind("1. General", "Language", HudLanguage.English, "Display language for HostHUD (English or Chinese).");
 
-        ToggleKey = Config.Bind("2. Controls", "Toggle HUD Key", KeyCode.B, "Hotkey to toggle HostHUD on/off (default B).");
-        PrevPageKey = Config.Bind("2. Controls", "Previous Page Key", KeyCode.V, "Hotkey to flip to the previous page while HostHUD is open (default V).");
-        NextPageKey = Config.Bind("2. Controls", "Next Page Key", KeyCode.N, "Hotkey to flip to the next page while HostHUD is open (default N).");
+        ToggleKey = Config.Bind("2. Controls", "Toggle HUD Key", KeyCode.F9, "Hotkey to toggle HostHUD on/off (default F9).");
+        PrevPageKey = Config.Bind("2. Controls", "Previous Page Key", KeyCode.LeftBracket, "Hotkey to flip to the previous page while HostHUD is open (default [).");
+        NextPageKey = Config.Bind("2. Controls", "Next Page Key", KeyCode.RightBracket, "Hotkey to flip to the next page while HostHUD is open (default ]).");
 
         Anchor = Config.Bind("3. Layout", "HUD Anchor", HudAnchor.TopRight, "Screen corner/edge anchor for HostHUD (TopRight, TopLeft, TopCenter).");
         HudOffsetX = Config.Bind("3. Layout", "HUD Offset X", 0f, new ConfigDescription("Horizontal pixel offset from anchor.", new AcceptableValueRange<float>(-1200f, 1200f)));

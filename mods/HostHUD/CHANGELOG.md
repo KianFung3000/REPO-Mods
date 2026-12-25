@@ -2,6 +2,11 @@
 
 All notable changes to **HostHUD** are documented in this file.
 
+## [1.0.1] - 2026-12-25
+
+### Changed
+- **Conflict-Free Default Hotkeys:** Changed default controls from `B / V / N` (which clashed with R.E.P.O.'s vanilla voice/expression keys) to **`F9`** (Toggle), **`[`** (`LeftBracket`, Previous Page), and **`]`** (`RightBracket`, Next Page) — 100% free of conflicts with vanilla R.E.P.O. and all companion mods.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added

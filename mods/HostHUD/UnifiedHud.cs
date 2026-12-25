@@ -189,15 +189,30 @@ internal static class UnifiedHud
             GUI.DrawTexture(new Rect(x + padding, curY, contentWidth, 1f), _dividerTex);
             curY += 4f;
 
+            string kToggle = FormatKeyLabel(Plugin.ToggleKey.Value);
+            string kPrev = FormatKeyLabel(Plugin.PrevPageKey.Value);
+            string kNext = FormatKeyLabel(Plugin.NextPageKey.Value);
             string footer = zh
-                ? $"[{Plugin.ToggleKey.Value}] 隐藏    [{Plugin.PrevPageKey.Value}] ◀ 上一页  |  下一页 ▶ [{Plugin.NextPageKey.Value}]"
-                : $"[{Plugin.ToggleKey.Value}] Hide    [{Plugin.PrevPageKey.Value}] ◀ Prev  |  Next ▶ [{Plugin.NextPageKey.Value}]";
+                ? $"[{kToggle}] 隐藏    [{kPrev}] ◀ 上一页  |  下一页 ▶ [{kNext}]"
+                : $"[{kToggle}] Hide    [{kPrev}] ◀ Prev  |  Next ▶ [{kNext}]";
             GUI.Label(new Rect(x + padding, curY, contentWidth, footerHeight), footer, _footerStyle);
         }
         finally
         {
             GUI.matrix = prevMatrix;
         }
+    }
+
+    private static string FormatKeyLabel(KeyCode key)
+    {
+        return key switch
+        {
+            KeyCode.LeftBracket => "[",
+            KeyCode.RightBracket => "]",
+            KeyCode.LeftArrow => "←",
+            KeyCode.RightArrow => "→",
+            _ => key.ToString()
+        };
     }
 
     private static string GetPageTitle(int page, bool zh)

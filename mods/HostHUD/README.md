@@ -8,9 +8,9 @@ Instead of cluttering your screen with separate mod panels, `HostHUD` combines l
 
 ## Controls (Configurable in `REPOConfig`)
 
-- **`B`** — Toggle `HostHUD` ON / OFF
-- **`V`** — Previous Page (`◀`)
-- **`N`** — Next Page (`▶`)
+- **`F9`** — Toggle `HostHUD` ON / OFF
+- **`[`** (`LeftBracket`) — Previous Page (`◀`)
+- **`]`** (`RightBracket`) — Next Page (`▶`)
 
 *(Automatically ignores hotkeys while typing in chat or inside pause menus, and renders only on Unity `Repaint` events for near-zero CPU overhead.)*
 
@@ -28,7 +28,7 @@ Instead of cluttering your screen with separate mod panels, `HostHUD` combines l
 ## Installation
 
 1. Open **Thunderstore Mod Manager** → **Settings** → **Profile** → **Import local mod**.
-2. Select `HostHUD-1.0.0.zip`.
+2. Select `HostHUD-1.0.1.zip`.
 3. Launch R.E.P.O. via **Start modded**.
 
 ## Documentation

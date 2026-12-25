@@ -34,7 +34,7 @@ $manifest = @{
   name = "HostHUD"
   version_number = $version
   website_url = "https://github.com/KianFung3000/REPO-Mods/tree/main/mods/HostHUD"
-  description = "100% host-only unified 6-page dashboard HUD for the R.E.P.O. Host-Only Mod Suite. Press B to toggle, V for previous page, and N for next page to view RoundChaos, WeaponGrind, SquadBoard, PrankLoot (full prank types), ShrinkCart, and SoloSecondWind in one clean overlay."
+  description = "100% host-only unified 6-page dashboard HUD for the R.E.P.O. Host-Only Mod Suite. Press F9 to toggle, [ for previous page, and ] for next page to view RoundChaos, WeaponGrind, SquadBoard, PrankLoot (full prank types), ShrinkCart, and SoloSecondWind in one clean overlay."
   dependencies = @("BepInEx-BepInExPack-5.4.2305")
 } | ConvertTo-Json -Depth 3
 Set-Content -Path (Join-Path $pkg "manifest.json") -Value $manifest -Encoding UTF8
