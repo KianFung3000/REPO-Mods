@@ -31,6 +31,10 @@ internal static class RunawayCartManager
     private static bool _wasInLevel;
     private static bool _armedForLevel;
     private static bool _triggeredThisLevel;
+    public static bool IsArmedForLevel => _armedForLevel && !_triggeredThisLevel;
+    public static bool IsBolting => _activeCart != null && _runawayRemaining > 0f;
+    public static float BoltTimeRemaining => _runawayRemaining;
+    public static bool HasTriggeredThisLevel => _triggeredThisLevel;
     private static float _pullTriggerDelay;
     private static float _pullAccumulated;
     private static float _scanTimer;

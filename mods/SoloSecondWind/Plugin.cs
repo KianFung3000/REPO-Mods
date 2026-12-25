@@ -106,8 +106,8 @@ public class Plugin : BaseUnityPlugin
         ShowLastManHud = Config.Bind(
             "2. Last Man Standing (Co-op)",
             "Show Last Man Standing HUD",
-            true,
-            "Show a golden LAST MAN STANDING banner on the host screen while clutch mode is active.");
+            false,
+            "Show the legacy standalone LAST MAN STANDING banner (off by default when using unified HostHUD).");
 
         LastManHealHP = Config.Bind(
             "2. Last Man Standing (Co-op)",

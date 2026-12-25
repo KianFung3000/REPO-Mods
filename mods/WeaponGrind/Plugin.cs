@@ -11,7 +11,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "local.weapongrind";
     public const string PluginName = "WeaponGrind";
-    public const string PluginVersion = "2.1.1";
+    public const string PluginVersion = "2.1.2";
 
     internal static ManualLogSource Log = null!;
     internal static Plugin Instance = null!;
@@ -128,8 +128,8 @@ public class Plugin : BaseUnityPlugin
         AnnounceLevelUpsInChat = Config.Bind(
             "1. General",
             "Announce Level Ups In Chat",
-            true,
-            "Post weapon level-ups in vanilla chat so unmodded teammates can see them.");
+            false,
+            "Post weapon level-ups, evolutions, combos, and streaks in vanilla chat (robot TTS). Off by default so no player speaks level-ups aloud.");
 
         ReportKey = Config.Bind(
             "1. General",
@@ -140,8 +140,8 @@ public class Plugin : BaseUnityPlugin
         ShowHud = Config.Bind(
             "1. General",
             "Show Local HUD",
-            true,
-            "Show the live Weapon XP HUD overlay on your own screen (host-only, invisible to vanilla teammates).");
+            false,
+            "Show the legacy standalone Weapon XP HUD overlay (off by default when using unified HostHUD).");
 
         ToggleHudKey = Config.Bind(
             "1. General",

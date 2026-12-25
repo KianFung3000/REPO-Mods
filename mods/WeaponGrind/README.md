@@ -30,7 +30,7 @@ Earn experience by killing and assisting against monsters with guns and melee we
 - **Killstreak Momentum** — Chaining kills without dying grants escalating bonus weapon XP (**3+ kills:** `+15%` *HOT STREAK*, **5+ kills:** `+25%` *ON FIRE*, **8+ kills:** `+35%` *UNSTOPPABLE*) plus chat milestone callouts and an active streak banner on the `F7` HUD (resets on death or end of level).
 - **Save-Synced Progression (Compatible with `RetryFromLastSave`)** — Progress is linked to your R.E.P.O. save file and written when the game saves between levels, so failed attempts roll back cleanly if your team wipes.
 - **Local Host HUD Overlay (`F7` to toggle)** — Shows a live gold Weapon XP card in the top-left corner of your screen with your currently held weapon's XP progress bar, active stat bonuses, a 3-second **`LEVEL UP!`** flash banner, automatic pause-menu hiding, `Repaint`-only low-overhead rendering, and configurable X/Y offset & scale (purely local, invisible to vanilla friends).
-- **Hotkey Progress Report & Level-Up Alerts** — Announces weapon level-ups in normal in-game chat, and the host can press **`K`** (configurable in `REPOConfig`) to report current weapon levels & XP to the team anytime.
+- **Hotkey Progress Report & Quiet Level-Ups** — Level-up chat TTS is **muted by default** (`Announce Level Ups In Chat = false`) so no player's robot speaks level-ups aloud (visible silently on the `F7` HUD); the host can still press **`K`** (configurable in `REPOConfig`) to post current weapon levels & XP anytime.
 - **Full `REPOConfig` Support** — Every XP value, multiplier, cap, and stat bonus can be adjusted in-game.
 
 ---

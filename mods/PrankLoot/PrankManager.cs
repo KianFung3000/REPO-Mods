@@ -60,6 +60,31 @@ internal static class PrankManager
     private static readonly List<int> RemoveQueue = new(4);
     private static readonly List<ActiveMimic> ActiveMimics = new(4);
 
+    internal static List<(PrankType Type, string Status)> GetPrankStatusSnapshot()
+    {
+        var list = new List<(PrankType, string)>(EntriesById.Count);
+        foreach (var kv in EntriesById)
+        {
+            var e = kv.Value;
+            string status = e.Phase == PrankPhase.Armed ? "Armed"
+                : e.Phase == PrankPhase.Done ? "Done"
+                : "Active";
+            list.Add((e.Type, status));
+        }
+        return list;
+    }
+
+    internal static List<float> GetActiveMimicTimers()
+    {
+        var list = new List<float>(ActiveMimics.Count);
+        for (int i = 0; i < ActiveMimics.Count; i++)
+        {
+            if (ActiveMimics[i].TimeRemaining > 0f)
+                list.Add(ActiveMimics[i].TimeRemaining);
+        }
+        return list;
+    }
+
     private static bool _wasInLevel;
     private static bool _armedThisLevel;
     private static float _armDelay;

@@ -130,8 +130,8 @@ public class Plugin : BaseUnityPlugin
         ShowHud = Config.Bind(
             "1. General",
             "Show Local HUD",
-            true,
-            "Show the live Steps & KDA HUD overlay on your own screen (host-only, invisible to vanilla teammates).");
+            false,
+            "Show the legacy standalone Steps & KDA HUD overlay (off by default when using unified HostHUD).");
 
         ToggleHudKey = Config.Bind(
             "1. General",

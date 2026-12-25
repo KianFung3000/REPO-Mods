@@ -57,7 +57,7 @@ public class Plugin : BaseUnityPlugin
 {
     public const string PluginGuid = "local.roundchaos";
     public const string PluginName = "RoundChaos";
-    public const string PluginVersion = "1.3.0";
+    public const string PluginVersion = "1.3.1";
 
     internal static ManualLogSource Log = null!;
     internal static Plugin Instance = null!;
@@ -198,7 +198,7 @@ public class Plugin : BaseUnityPlugin
         Language = Config.Bind("1. General", "Language", EventLanguage.English, "Language for chat announcements and local HUD (English or Chinese).");
         AnnounceInChat = Config.Bind("1. General", "Announce In Chat", false, "Also announce active events in vanilla chat (robot TTS). Off by default since Taxman Truck Screen already displays them quietly.");
         AnnounceOnTruckScreen = Config.Bind("1. General", "Announce On Truck Screen", true, "Also post active Slot 1 + Slot 2 modifiers onto the Truck TV screen as the Taxman at level start.");
-        ShowHud = Config.Bind("1. General", "Show Local HUD", true, "Show the active event banner on your own screen (host-only, invisible to vanilla teammates).");
+        ShowHud = Config.Bind("1. General", "Show Local HUD", false, "Show the legacy standalone event banner (off by default when using unified HostHUD).");
         ToggleHudKey = Config.Bind("1. General", "Toggle HUD Key", KeyCode.F8, "Hotkey to toggle the local event banner on/off (None to disable).");
 
         EnableGoldRush = Config.Bind("2. Chaos Events", "Payday Frenzy", true, "Valuables are worth 1.5x more money.");
@@ -219,7 +219,7 @@ public class Plugin : BaseUnityPlugin
         EnableHeavyGravity = Config.Bind("2b. World Modifiers (Slot 2)", "Heavy Gravity", true, "Increases world physics gravity (default 140%), making objects slam down faster and feel heavy.");
         EnablePoltergeist = Config.Bind("2b. World Modifiers (Slot 2)", "Poltergeist", true, "Every ~20s, doors near players randomly swing/slam on their own or broken doors spookily snap back onto their hinges and fix themselves!");
         EnableLoudmouth = Config.Bind("2b. World Modifiers (Slot 2)", "Loudmouth", true, "Every 90s a random player shouts loudly in chat and alerts nearby monsters to their location.");
-        EnableCampEject = Config.Bind("2b. World Modifiers (Slot 2)", "Camp Eject (Ragdoll Yeet)", true, "Staying in the same room for more than 30s launches the camper into a ragdoll yeet!");
+        EnableCampEject = Config.Bind("2b. World Modifiers (Slot 2)", "Camp Eject (Ragdoll Yeet)", true, "Staying in the same room for more than 300s (5 minutes) launches the camper into a ragdoll yeet!");
         EnableHotPotato = Config.Bind("2b. World Modifiers (Slot 2)", "Hot Potato (Co-op TTS)", true, "Co-op only (2+ players): a random player's robot announces a 15s bomb in live TTS — touch a teammate or monster to pass it, or get 0 HP ragdoll-yeeted!");
         EnableRegenAura = Config.Bind("2b. World Modifiers (Slot 2)", "Healing Pulse", true, "All living players slowly regenerate HP every few seconds.");
         EnableFragileMonsters = Config.Bind("2b. World Modifiers (Slot 2)", "Paper Monsters", true, "All monsters spawn with 35% less HP this level (never pairs with Boss Bounties).");
@@ -254,9 +254,9 @@ public class Plugin : BaseUnityPlugin
         StabilizeCartsInHeavyGravity = Config.Bind("3. Tuning", "Stabilize Carts In Heavy Gravity", true, "Compensates extra downward gravity on actively pulled carts and their cargo during Heavy Gravity so sprinting stays smooth without snapping out of your grab.");
         PoltergeistIntervalSec = Config.Bind("3. Tuning", "Poltergeist Door Interval (Seconds)", 20.0f, new ConfigDescription("Average seconds between haunted door slams/repairs during Poltergeist.", new AcceptableValueRange<float>(2.0f, 60.0f)));
         LoudmouthIntervalSec = Config.Bind("3. Tuning", "Loudmouth Shout Interval (Seconds)", 90.0f, new ConfigDescription("Seconds between involuntary loud shouts during Loudmouth (default 90s).", new AcceptableValueRange<float>(10.0f, 300.0f)));
-        CampEjectSeconds = Config.Bind("3. Tuning", "Camp Eject Time Limit (Seconds)", 30.0f, new ConfigDescription("Seconds allowed in the same room before getting ragdoll-yeeted during Camp Eject.", new AcceptableValueRange<float>(10.0f, 120.0f)));
+        CampEjectSeconds = Config.Bind("3. Tuning", "Camp Eject Time Limit (Seconds)", 300.0f, new ConfigDescription("Seconds allowed in the same room before getting ragdoll-yeeted during Camp Eject (default 300s = 5 minutes).", new AcceptableValueRange<float>(15.0f, 600.0f)));
         CampEjectForce = Config.Bind("3. Tuning", "Camp Eject Yeet Force", 14.0f, new ConfigDescription("Launch impulse applied when ragdoll-yeeting a camper.", new AcceptableValueRange<float>(5.0f, 35.0f)));
-        HotPotatoIntervalSec = Config.Bind("3. Tuning", "Hot Potato Cooldown (Seconds)", 180.0f, new ConfigDescription("Seconds between Hot Potato rounds (default 180s = 3 minutes).", new AcceptableValueRange<float>(15.0f, 300.0f)));
+        HotPotatoIntervalSec = Config.Bind("3. Tuning", "Hot Potato Cooldown (Seconds)", 300.0f, new ConfigDescription("Seconds between Hot Potato rounds (default 300s = 5 minutes).", new AcceptableValueRange<float>(15.0f, 600.0f)));
         HotPotatoFuseSec = Config.Bind("3. Tuning", "Hot Potato Fuse (Seconds)", 15.0f, new ConfigDescription("Countdown seconds before Hot Potato triggers a 0 HP ragdoll yeet.", new AcceptableValueRange<float>(8.0f, 30.0f)));
         RegenAuraHealHP = Config.Bind("3. Tuning", "Regen Aura Heal (HP)", 2, new ConfigDescription("HP healed per tick for all living players during Regen Aura.", new AcceptableValueRange<int>(1, 20)));
         RegenAuraIntervalSec = Config.Bind("3. Tuning", "Regen Aura Interval (Seconds)", 3.0f, new ConfigDescription("Seconds between Regen Aura heal ticks.", new AcceptableValueRange<float>(1.0f, 15.0f)));

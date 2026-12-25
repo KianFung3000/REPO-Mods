@@ -31,8 +31,8 @@ At the start of every level, the host rolls **2 simultaneous modifiers** — **1
 | **Heavy Gravity** | 超重星球 | Increases physics gravity to `140%` (dropped objects slam down faster and feel heavy; actively pulled carts & cargo are automatically stabilized at baseline `100%` gravity so sprinting stays smooth; resets cleanly on level exit). |
 | **Poltergeist** | 闹鬼大楼 | Every ~20s, nearby intact doors randomly swing/slam OR broken doors spookily snap back onto their hinges and fix themselves! |
 | **Loudmouth** | 大嗓门 | Every `90s`, a random player's **own robot yells out loud in TTS** and alerts nearby monsters (`22m` radius) to their position! |
-| **Camp Eject** | 弹射起步 | Staying in the same room (including the truck!) for more than `30s` launches the camper into a ragdoll yeet! |
-| **Hot Potato** | 烫手山芋 | *(Co-op 2+ players only)* Every `180s` (3 minutes), a player's **own robot announces a `15s` bomb in live TTS** (`5s` & `3-2-1` countdown!) — touch a teammate to pass it, touch a monster to blast the monster, or get a hilarious **`0 HP` pure ragdoll yeet**! |
+| **Camp Eject** | 弹射起步 | Staying in the same room (including the truck!) for more than `300s` (5 minutes) launches the camper into a ragdoll yeet! |
+| **Hot Potato** | 烫手山芋 | *(Co-op 2+ players only)* Every `300s` (5 minutes), a player's **own robot announces a `15s` bomb in live TTS** (`5s` & `3-2-1` countdown!) — touch a teammate to pass it, touch a monster to blast the monster, or get a hilarious **`0 HP` pure ragdoll yeet**! |
 | **Healing Pulse** | 生命脉冲 | All living players slowly heal `+2 HP` every `3s`. |
 | **Paper Monsters** | 纸糊怪物 | All monsters spawn with `35%` less HP *(never pairs with Boss Bounties)*. |
 
@@ -59,7 +59,7 @@ Every level, the Taxman quietly puts a **Most Wanted** bounty on **1 monster typ
 ## Installation
 
 1. Open **Thunderstore Mod Manager** → **Settings** → **Profile** → **Import local mod**.
-2. Select `RoundChaos-1.3.0.zip`.
+2. Select `RoundChaos-1.3.1.zip`.
 3. Launch R.E.P.O. via **Start modded**.
 
 ## Documentation

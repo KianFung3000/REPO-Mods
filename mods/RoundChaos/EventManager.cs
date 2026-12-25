@@ -845,7 +845,8 @@ internal static class EventManager
     private static void TickCampEject(float dt)
     {
         if (GameDirector.instance == null || GameDirector.instance.PlayerList == null) return;
-        float limit = Mathf.Max(10f, Plugin.CampEjectSeconds.Value);
+        if (GameDirector.instance.currentState != GameDirector.gameState.Main) return;
+        float limit = Mathf.Max(15f, Plugin.CampEjectSeconds.Value);
 
         foreach (var p in GameDirector.instance.PlayerList)
         {
@@ -906,7 +907,10 @@ internal static class EventManager
         string msg = zh
             ? $"[弹射起步] {name} 在同一个房间躲太久了，直接弹飞！"
             : $"[Camp Eject] {name} hid in the same room too long — YEETED!";
-        BroadcastChat(msg);
+        if (Plugin.AnnounceInChat.Value)
+        {
+            BroadcastChat(msg);
+        }
     }
 
     private static void YeetPlayerPure(PlayerAvatar player, float force, float tumbleTime = 2.0f)

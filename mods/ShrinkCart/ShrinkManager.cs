@@ -17,6 +17,7 @@ internal static class ShrinkManager
     }
 
     private static readonly Dictionary<int, TrackedItem> TrackedById = new();
+    public static int ActiveShrunkCount => TrackedById.Count;
     private static readonly List<int> RemoveQueue = new(16);
 
     private static readonly AccessTools.FieldRef<PhysGrabObject, bool> IsValuableField =

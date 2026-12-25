@@ -15,6 +15,7 @@ internal static class OverchargeManager
         AccessTools.FieldRefAccess<PlayerAvatar, bool>("deadSet");
 
     private static readonly HashSet<int> TriggeredPoints = new();
+    public static int OverchargeCountThisLevel => TriggeredPoints.Count;
 
     public static void Reset()
     {

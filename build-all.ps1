@@ -14,11 +14,12 @@ $mods = @(
   @{ Name = "SquadBoard";     TestProj = "tests\StepBoard.Tests.csproj" },
   @{ Name = "SoloSecondWind"; TestProj = "tests\SoloSecondWind.Tests.csproj" },
   @{ Name = "ShrinkCart";     TestProj = "tests\ShrinkCart.Tests.csproj" },
-  @{ Name = "PrankLoot";      TestProj = "tests\PrankLoot.Tests.csproj" }
+  @{ Name = "PrankLoot";      TestProj = "tests\PrankLoot.Tests.csproj" },
+  @{ Name = "HostHUD";        TestProj = "tests\HostHUD.Tests.csproj" }
 )
 
 if (-not $SkipTests) {
-  Write-Host "=== Running all 6 xUnit test suites ===" -ForegroundColor Cyan
+  Write-Host "=== Running all 7 xUnit test suites ===" -ForegroundColor Cyan
   foreach ($m in $mods) {
     $tp = Join-Path (Join-Path $modsDir $m.Name) $m.TestProj
     Write-Host "Testing $($m.Name)..." -ForegroundColor Yellow
@@ -27,7 +28,7 @@ if (-not $SkipTests) {
   }
 }
 
-Write-Host "`n=== Building & packaging all 6 R.E.P.O. mods ===" -ForegroundColor Cyan
+Write-Host "`n=== Building & packaging all 7 R.E.P.O. mods ===" -ForegroundColor Cyan
 foreach ($m in $mods) {
   $modPath = Join-Path $modsDir $m.Name
   $buildScript = Join-Path $modPath "build.ps1"
@@ -40,4 +41,4 @@ foreach ($m in $mods) {
   if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
-Write-Host "`nAll 6 R.E.P.O. mods tested and built cleanly!" -ForegroundColor Green
+Write-Host "`nAll 7 R.E.P.O. mods tested and built cleanly!" -ForegroundColor Green

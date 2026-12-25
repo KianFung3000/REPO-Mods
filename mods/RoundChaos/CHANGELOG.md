@@ -2,6 +2,13 @@
 
 All notable changes to **RoundChaos** are documented in this file.
 
+## [1.3.1] - 2026-12-24
+
+### Changed
+- **Camp Eject Time Limit (`5 Minutes`):** Raised default `Camp Eject Time Limit (Seconds)` from `30s` to **`300s` (5 minutes)** (range `15–600s`) so looting large rooms normally doesn't trigger early ejections.
+- **Hot Potato Cooldown (`5 Minutes`):** Raised default `Hot Potato Cooldown (Seconds)` from `180s` to **`300s` (5 minutes)** (range `15–600s`).
+- **Camp Eject Main-State Guard & Quiet Mode:** Camp Eject timer now only ticks during active gameplay (`GameDirector.gameState.Main`, never during level fade-in/intro) and respects `Announce In Chat` so it won't force player robot TTS when chat announcements are disabled.
+
 ## [1.3.0] - 2026-12-24
 
 ### Added

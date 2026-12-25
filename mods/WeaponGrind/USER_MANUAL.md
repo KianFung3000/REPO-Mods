@@ -55,7 +55,7 @@ Required XP doubles each level (`BaseXP × 2^currentLevel`):
 > **Tip:** By default, Melee Heal on Kill heals the player who got the kill (works for both host and vanilla friends). You can toggle `Melee Heal Whole Team = true` in config if you want melee kills to heal all living teammates.
 
 ### Personal Lv.5+ Per-Round Roguelike Evolutions (20 Total)
-Once any weapon reaches **Lv.5** (configurable via `Evolution Unlock Level`), **each player** automatically rolls a fresh personal evolution **every level** (no back-to-back repeats, zero chat typing — announced in vanilla chat and shown as `[Evolution]` on your `F7` HUD as soon as you hold or fire the weapon!):
+Once any weapon reaches **Lv.5** (configurable via `Evolution Unlock Level`), **each player** automatically rolls a fresh personal evolution **every level** (no back-to-back repeats, zero chat typing — shown silently as `[Evolution]` on your `F7` HUD; optional chat TTS via `Announce Level Ups In Chat`, muted by default):
 
 #### Guns (7 Normal + 3 Cursed)
 | Evolution | Type | Effect |

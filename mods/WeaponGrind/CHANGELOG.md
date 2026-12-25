@@ -2,6 +2,11 @@
 
 All notable changes to **WeaponGrind** *(formerly HostWeaponXP)* are documented in this file.
 
+## [2.1.2] - 2026-12-25
+
+### Changed
+- **Muted Level-Up Chat TTS by Default:** Changed `Announce Level Ups In Chat` default from `true` to **`false`** so neither the host nor any player robot speaks weapon level-ups, evolutions, synergy combos, or killstreaks aloud (still visible silently on the `F7` host HUD and in `BepInEx` logs).
+
 ## [2.1.1] - 2026-12-22
 
 ### Changed
